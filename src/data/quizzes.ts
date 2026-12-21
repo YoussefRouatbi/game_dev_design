@@ -1,0 +1,260 @@
+import { QuizQuestion } from '../types';
+
+export const QUIZ_QUESTIONS: QuizQuestion[] = [
+  // Game Loop
+  {
+    id: 'gl-1',
+    lessonId: 'game-loop',
+    type: 'multiple-choice',
+    prompt: 'What is the target frame budget for a game running smoothly at 60 FPS?',
+    options: ['8.33 ms', '16.67 ms', '33.33 ms', '60.0 ms'],
+    correctIndex: 1,
+    explanation: '1000 ms divided by 60 frames per second equals approximately 16.67 milliseconds per frame.',
+  },
+  {
+    id: 'gl-2',
+    lessonId: 'game-loop',
+    type: 'multiple-choice',
+    prompt: 'Why do engines swap front and back framebuffers during the Display stage?',
+    options: [
+      'To compress textures in VRAM',
+      'To prevent players from seeing half-drawn frames (screen tearing)',
+      'To pause user input while rendering',
+      'To double the effective monitor refresh rate',
+    ],
+    correctIndex: 1,
+    explanation: 'Double buffering draws the entire next frame off-screen in the back buffer before presenting it atomically.',
+  },
+  // Delta Time
+  {
+    id: 'dt-1',
+    lessonId: 'delta-time',
+    type: 'predict-result',
+    prompt: 'If a character moves at speed = 200 px/s and the frame takes 0.05 s, how far does it move?',
+    codeSnippet: 'pos.x += speed * dt;',
+    options: ['4 pixels', '10 pixels', '20 pixels', '100 pixels'],
+    correctIndex: 1,
+    explanation: '200 px/s × 0.05 s = 10 pixels. Multiplying by dt guarantees consistent real-world speed across frame rates.',
+  },
+  {
+    id: 'dt-2',
+    lessonId: 'delta-time',
+    type: 'multiple-choice',
+    prompt: 'Why should engines clamp delta time (e.g., Math.min(dt, 0.05))?',
+    options: [
+      'To speed up high-refresh monitors',
+      'To stop lag spikes or window-tab switches from teleporting entities through walls',
+      'To reduce GPU shader compilation',
+      'To convert seconds into milliseconds',
+    ],
+    correctIndex: 1,
+    explanation: 'Without clamping, a 2-second freeze creates dt = 2.0, causing huge position jumps that tunnel right through colliders.',
+  },
+  // Vectors
+  {
+    id: 'vec-1',
+    lessonId: 'vectors',
+    type: 'predict-result',
+    prompt: 'What is the dot product of A = (3, 0) and B = (0, 5)?',
+    codeSnippet: 'dot = A.x * B.x + A.y * B.y',
+    options: ['0', '8', '15', '-15'],
+    correctIndex: 0,
+    explanation: '3×0 + 0×5 = 0. Whenever two non-zero vectors are perpendicular (90°), their dot product is zero.',
+  },
+  {
+    id: 'vec-2',
+    lessonId: 'vectors',
+    type: 'multiple-choice',
+    prompt: 'Why do diagonal WASD inputs move faster if you forget to normalize the input vector?',
+    options: [
+      'Because gravity doubles diagonally',
+      'Because (1, 1) has magnitude √2 ≈ 1.414 instead of 1',
+      'Because frame rates drop on diagonals',
+      'Because screens are wider than they are tall',
+    ],
+    correctIndex: 1,
+    explanation: 'Normalizing divides the vector by its length (√2), ensuring diagonal movement speed equals cardinal movement speed.',
+  },
+  // Lerp
+  {
+    id: 'lerp-1',
+    lessonId: 'lerp',
+    type: 'predict-result',
+    prompt: 'What does lerp(10, 50, 0.25) return?',
+    codeSnippet: 'function lerp(a, b, t) { return a + (b - a) * t; }',
+    options: ['12.5', '20', '25', '30'],
+    correctIndex: 1,
+    explanation: '10 + (50 - 10) × 0.25 = 10 + 10 = 20.',
+  },
+  {
+    id: 'lerp-2',
+    lessonId: 'lerp',
+    type: 'multiple-choice',
+    prompt: 'Which easing curve slows smoothly to a stop at the end of a motion?',
+    options: ['Ease In (t²)', 'Ease Out (1 - (1-t)²)', 'Linear', 'Constant'],
+    correctIndex: 1,
+    explanation: 'Ease Out starts briskly and flattens its slope as t approaches 1, creating crisp deceleration.',
+  },
+  // AABB Collision
+  {
+    id: 'aabb-1',
+    lessonId: 'aabb-collision',
+    type: 'multiple-choice',
+    prompt: 'When checking two AABBs, how do you know along which axis to resolve the collision?',
+    options: [
+      'Always push vertically',
+      'Pick the axis with the smaller overlap (minimum penetration depth)',
+      'Pick the axis with the larger overlap',
+      'Average both box centers',
+    ],
+    correctIndex: 1,
+    explanation: 'Separating along the minimum translation vector (smallest overlap) resolves the collision with minimal visual snapping.',
+  },
+  {
+    id: 'aabb-2',
+    lessonId: 'aabb-collision',
+    type: 'multiple-choice',
+    prompt: 'What is the main limitation of an Axis-Aligned Bounding Box (AABB)?',
+    options: [
+      'It cannot detect overlaps in 2D',
+      'It is too slow for real-time games',
+      'It cannot rotate with the sprite without losing a tight fit',
+      'It requires a GPU shader',
+    ],
+    correctIndex: 2,
+    explanation: 'AABBs stay aligned with the world X/Y axes; rotating geometry needs an OBB, SAT, or convex polygon test.',
+  },
+  // Physics
+  {
+    id: 'phy-1',
+    lessonId: 'gravity-physics',
+    type: 'multiple-choice',
+    prompt: 'What does a restitution coefficient of 0.0 represent?',
+    options: ['A super-bouncy ball', 'Zero bounce (perfectly inelastic collision)', 'Zero gravity', 'Infinite mass'],
+    correctIndex: 1,
+    explanation: 'Restitution measures energy preserved on bounce: 0 stops bouncing immediately, while 1 bounces back at full speed.',
+  },
+  {
+    id: 'phy-2',
+    lessonId: 'gravity-physics',
+    type: 'predict-result',
+    prompt: 'Using Euler integration with g = 10, vy = 0, and dt = 0.5, what is vy after 2 steps?',
+    codeSnippet: 'vy += g * dt;',
+    options: ['2.5', '5', '10', '20'],
+    correctIndex: 2,
+    explanation: 'Step 1: vy = 0 + 10×0.5 = 5. Step 2: vy = 5 + 10×0.5 = 10.',
+  },
+  // A* Pathfinding
+  {
+    id: 'astar-1',
+    lessonId: 'a-star-pathfinding',
+    type: 'multiple-choice',
+    prompt: 'In A* pathfinding, what does the F score represent?',
+    options: [
+      'Distance from the start node only (G)',
+      'Estimated distance to the goal only (H)',
+      'Total estimated path cost: G + H',
+      'Number of walls adjacent to the node',
+    ],
+    correctIndex: 2,
+    explanation: 'F(n) = G(n) + H(n) balances known travel cost from the start with an optimistic guess to the goal.',
+  },
+  {
+    id: 'astar-2',
+    lessonId: 'a-star-pathfinding',
+    type: 'multiple-choice',
+    prompt: 'If the heuristic H(n) is always 0, A* behaves identically to which algorithm?',
+    options: ['Depth-First Search', 'Dijkstra’s Algorithm', 'Bubble Sort', 'Random Walk'],
+    correctIndex: 1,
+    explanation: 'With H = 0, A* expands purely in order of lowest G score — the exact definition of Dijkstra’s algorithm.',
+  },
+  // FSM
+  {
+    id: 'fsm-1',
+    lessonId: 'finite-state-machines',
+    type: 'multiple-choice',
+    prompt: 'How many states can a classic Finite State Machine occupy at the same instant?',
+    options: ['Zero', 'Exactly one', 'Up to three', 'All of them'],
+    correctIndex: 1,
+    explanation: 'An FSM guarantees mutual exclusivity: the entity is in exactly one well-defined state at a time.',
+  },
+  // ECS
+  {
+    id: 'ecs-1',
+    lessonId: 'ecs',
+    type: 'multiple-choice',
+    prompt: 'In Entity Component System (ECS) architecture, where does gameplay logic live?',
+    options: ['Inside Entities', 'Inside Components', 'Inside Systems', 'Inside Textures'],
+    correctIndex: 2,
+    explanation: 'Entities are IDs, Components are pure data, and Systems contain the update logic operating over matching components.',
+  },
+  // Raycasting
+  {
+    id: 'ray-1',
+    lessonId: 'raycasting',
+    type: 'multiple-choice',
+    prompt: 'What does a raycast hit normal tell you?',
+    options: [
+      'The color of the hit texture',
+      'The perpendicular direction pointing away from the surface at the hit point',
+      'The total number of triangles in the scene',
+      'The distance to the camera',
+    ],
+    correctIndex: 1,
+    explanation: 'Surface normals are unit vectors perpendicular to the struck surface — essential for reflections, decals, and slope checks.',
+  },
+  // Particles
+  {
+    id: 'part-1',
+    lessonId: 'particle-systems',
+    type: 'multiple-choice',
+    prompt: 'Why do fire and explosion effects often use additive blending?',
+    options: [
+      'To darken the background',
+      'Because overlapping bright particles sum together to look hotter and glowing',
+      'To reduce particle count',
+      'To prevent particles from rotating',
+    ],
+    correctIndex: 1,
+    explanation: 'Additive blending adds RGB intensities together, making dense flame centers naturally glow bright yellow/white.',
+  },
+  // Terrain
+  {
+    id: 'ter-1',
+    lessonId: 'procedural-terrain',
+    type: 'multiple-choice',
+    prompt: 'In fractal Brownian motion (fBm), what does increasing the number of octaves add?',
+    options: [
+      'Brighter sky lighting',
+      'Higher-frequency surface detail layered onto the base terrain shape',
+      'Faster frame rates',
+      'More random seeds',
+    ],
+    correctIndex: 1,
+    explanation: 'Each octave adds a higher-frequency, smaller-amplitude layer of Perlin noise for realistic ridges and pebbles.',
+  },
+  // Rendering Pipeline
+  {
+    id: 'ren-1',
+    lessonId: 'rendering-pipeline',
+    type: 'multiple-choice',
+    prompt: 'Which stage turns transformed triangle edges into discrete candidate pixels (fragments)?',
+    options: ['Vertex Shader', 'Rasterization', 'Clipping', 'Audio Mixing'],
+    correctIndex: 1,
+    explanation: 'Rasterization evaluates which screen pixel centers fall inside each triangle primitive.',
+  },
+  // Spatial Partitioning
+  {
+    id: 'sp-1',
+    lessonId: 'spatial-partitioning',
+    type: 'predict-result',
+    prompt: 'How many unique pairwise checks does Brute Force perform for N = 100 objects?',
+    codeSnippet: 'checks = n * (n - 1) / 2',
+    options: ['100', '1,000', '4,950', '10,000'],
+    correctIndex: 2,
+    explanation: '100 × 99 / 2 = 4,950 checks every frame — and grows quadratically with more objects.',
+  },
+];
+
+export const getQuizForLesson = (lessonId: string) =>
+  QUIZ_QUESTIONS.filter((q) => q.lessonId === lessonId);
