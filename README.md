@@ -52,6 +52,3 @@ npm run preview
 3. Framework preset is automatically detected as **Vite**.
 4. Build command: `npm run build` • Output directory: `dist`.
 5. `vercel.json` is included so client-side routes work on refresh.
-
-# game_dev_design
-4badc4776c662370e4c9d568af10ac57ade580e7
